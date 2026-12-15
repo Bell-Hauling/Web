@@ -72,6 +72,10 @@ h2::after{content:"★ ★ ★";display:block;color:var(--red);font-size:1rem;le
 .cols div{border-top-color:var(--red)}
 .cta .btn{margin-bottom:16px}
 @media(max-width:760px){.logo{font-size:1rem}}
+.hero figure{aspect-ratio:4/3}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;position:relative}
+.gallery figure{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start}
+@media(max-width:760px){.gallery figure{flex-basis:82%}}
 </style>
 </head>
 <body>
@@ -91,39 +95,19 @@ h2::after{content:"★ ★ ★";display:block;color:var(--red);font-size:1rem;le
   <p>Junk removal and hauling for homes and businesses in Highland Village, Argyle, Denton and surrounding areas. We move new furniture and appliances, and haul off what you don’t want.</p>
   <a class="btn" href="sms:+12143362235">Text 214-336-2235</a>
  </div>
- <figure><img src="Truck.jpg" alt="Bell Hauling truck"></figure>
+ <figure><img src="DTrailer.jpg" alt="Bell Hauling trailer"></figure>
 </div></div>
 <div class="stripes" aria-hidden="true"></div>
 
 <section id="work" class="soft"><div class="wrap">
  <h2>Our work</h2>
  <!-- To add a photo: copy one <figure> line and change the file name -->
- <div class="gallery">
-  <figure><img src="Truck2.jpg" alt="Truck loaded for a haul" loading="lazy"></figure>
-  <figure><img src="Branches.jpg" alt="Branch and yard debris pickup" loading="lazy"></figure>
-  <figure><img src="Boxes.jpg" alt="Boxes ready to haul" loading="lazy"></figure>
-  <figure><img src="Boxes2.jpg" alt="Box removal job" loading="lazy"></figure>
- </div>
-</div></section>
-
-<section id="services"><div class="wrap">
- <h2>What we haul</h2>
- <div class="cols">
-  <div><h3>Homes</h3><p>Furniture and appliances, garage and basement cleanouts, estate cleanouts and moving help.</p></div>
-  <div><h3>Businesses</h3><p>Office, retail and warehouse cleanouts, equipment removal and construction debris.</p></div>
-  <div><h3>Responsible disposal</h3><p>We donate and recycle, including electronics and metal, and properly dispose of the rest.</p></div>
- </div>
-</div></section>
-
-<section id="estimate" class="soft"><div class="wrap">
- <h2>Quick estimate</h2>
- <div class="est">
-  <div id="rows"></div>
-  <div class="total" aria-live="polite">
-   <strong id="price">$0</strong>
-   <p id="count">Add items to see your estimate.</p>
-   <a class="btn" id="send" href="sms:+12143362235">Text us</a>
-   <p class="note">Final price may vary with volume and access. Ask about military and senior discounts.</p>
+ <div class="gallery" id="gallery" tabindex="0" aria-label="Job photos, swipe or scroll to see more">
+  <figure><img src="Branches.jpg" alt="Branch and yard debris"></figure>
+  <figure><img src="Car.jpg" alt="Car"></figure>
+  <figure><img src="LandfillDozer.jpg" alt="Dozer at the landfill"></figure>
+  <figure><img src="Lumber.jpg" alt="Lumber haul"></figure>
+  <figure><img src="Boxes.jpg" alt="Boxes ready to haul"></figure>
   </div>
  </div>
 </div></section>
@@ -170,6 +154,15 @@ rows.onclick=e=>{
  send.textContent=n?'Text us this estimate':'Text us';
  send.href='sms:+12143362235'+(n?'?&body='+encodeURIComponent(`Hi! I need a haul: ${list}. Website estimate: $${total}.`):'');
 };
+const g=document.getElementById('gallery');
+let hold=0;
+['pointerdown','pointermove','touchstart','wheel','keydown'].forEach(t=>g.addEventListener(t,()=>hold=Date.now()+6000,{passive:true}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{
+ if(Date.now()<hold)return;
+ const step=g.firstElementChild.offsetWidth+14;
+ const end=g.scrollLeft+g.clientWidth>=g.scrollWidth-5;
+ g.scrollTo({left:end?0:g.scrollLeft+step,behavior:'smooth'});
+},3000);
 </script>
 </body>
 </html>
